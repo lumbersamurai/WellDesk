@@ -4,5 +4,40 @@
   "rules": {
     "react/rules-of-hooks": "error",
     "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
+  },
+  "overrides": [
+    {
+      "files": ["src/modules/agenda/**/*.{ts,tsx}"],
+      "rules": {
+        "no-restricted-imports": ["error", {
+          "patterns": [{
+            "group": ["@/modules/team/**", "@/modules/patients/**", "@/modules/finance/**", "@/modules/reports/**", "@/modules/connect/**"],
+            "message": "Un módulo no importa a otro. Usa core/ o el contrato del módulo."
+          }]
+        }]
+      }
+    },
+    {
+      "files": ["src/modules/team/**/*.{ts,tsx}"],
+      "rules": {
+        "no-restricted-imports": ["error", {
+          "patterns": [{
+            "group": ["@/modules/agenda/**", "@/modules/patients/**", "@/modules/finance/**", "@/modules/reports/**", "@/modules/connect/**"],
+            "message": "Un módulo no importa a otro. Usa core/ o el contrato del módulo."
+          }]
+        }]
+      }
+    },
+    {
+      "files": ["src/modules/patients/**/*.{ts,tsx}"],
+      "rules": {
+        "no-restricted-imports": ["error", {
+          "patterns": [{
+            "group": ["@/modules/agenda/**", "@/modules/team/**", "@/modules/finance/**", "@/modules/reports/**", "@/modules/connect/**"],
+            "message": "Un módulo no importa a otro. Usa core/ o el contrato del módulo."
+          }]
+        }]
+      }
+    }
+  ]
 }
