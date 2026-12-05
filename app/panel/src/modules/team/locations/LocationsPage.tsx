@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from 'react'
+import { useState, type SubmitEvent } from 'react'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { Button } from '@/core/ui/Button'
 import { TextField } from '@/core/ui/TextField'
@@ -37,7 +37,7 @@ export function LocationsPage() {
     onError: (e) => aviso(e.message, 'error'),
   })
 
-  function onSubmit(e: FormEvent) {
+  function onSubmit(e: SubmitEvent) {
     e.preventDefault()
     crear.mutate({ name: name.trim(), slug: slugify(name), city: city.trim() })
   }
