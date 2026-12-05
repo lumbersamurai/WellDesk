@@ -6,6 +6,8 @@ import { AppLayout } from '@/core/layout/AppLayout'
 import { LocationsPage } from '@/modules/team/locations/LocationsPage'
 import { SpacesPage } from '@/modules/team/spaces/SpacesPages'
 import { ServicesPage } from '@/modules/team/services/ServicesPages'
+import { TherapistsPage } from '@/modules/team/therapists/TherapistsPage'
+import { TherapistDetailPage } from '@/modules/team/therapists/TherapistDetailPage'
 
 function Home() {
   const { profile } = useAuth()
@@ -35,6 +37,8 @@ export default function App() {
           <Route path="/sedes" element={<LocationsPage />} />
           <Route path="/consultorios" element={<SpacesPage />} />
           <Route path="/terapias" element={<ServicesPage />} />
+          <Route path="/terapeutas" element={<TherapistsPage />} />
+          <Route path="/terapeutas/:id" element={<TherapistDetailPage />} />
         </Route>
       </Route>
       <Route element={<ProtectedRoute role="therapist" />}>
