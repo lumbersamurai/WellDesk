@@ -5,6 +5,7 @@ import { useAuth } from '@/core/auth/auth-context'
 import { AppLayout } from '@/core/layout/AppLayout'
 import { LocationsPage } from '@/modules/team/locations/LocationsPage'
 import { SpacesPage } from '@/modules/team/spaces/SpacesPages'
+import { ServicesPage } from '@/modules/team/services/ServicesPages'
 
 function Home() {
   const { profile } = useAuth()
@@ -33,6 +34,7 @@ export default function App() {
           <Route path="/agenda" element={<Placeholder title="Agenda (administradora)" />} />
           <Route path="/sedes" element={<LocationsPage />} />
           <Route path="/consultorios" element={<SpacesPage />} />
+          <Route path="/terapias" element={<ServicesPage />} />
         </Route>
       </Route>
       <Route element={<ProtectedRoute role="therapist" />}>
