@@ -1,4 +1,5 @@
 import { TherapistFicha } from './TherapistFicha'
+import { TherapistServices } from './TherapistServices'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { Link, useParams } from 'react-router-dom'
 import { useToast } from '@/core/ui/toast-context'
@@ -69,6 +70,8 @@ export function TherapistDetailPage() {
                     ))}
                 </ul>
             </section>
+
+            <TherapistServices therapistId={id} />
         </div>
     )
 }

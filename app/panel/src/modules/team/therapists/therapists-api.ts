@@ -55,3 +55,26 @@ export async function updateTherapist(
   if (error) throw error
   if (data.length === 0) throw new Error('No se guardó: no tienes permiso para editar este terapeuta.')
 }
+
+export async function listPendingTherapistProfiles() {
+  const { data: perfiles, error } = await supabase
+    .from('core_profiles')
+    .select('id, full_name')
+    .eq('role', 'therapist')
+  if (error) throw error
+
+  const { data: altas, error: error2 } = await supabase
+    .from('core_therapists')
+    .select('profile_id')
+  if (error2) throw error2
+
+  const yaDados = new Set(altas.map((t) => t.profile_id))
+  return perfiles.filter((p) => !yaDados.has(p.id))
+}
+
+export async function createTherapist(profileId: string) {
+  const { error } = await supabase
+    .from('core_therapists')
+    .insert({ profile_id: profileId, active: true })
+  if (error) throw error
+}
