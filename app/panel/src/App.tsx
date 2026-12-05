@@ -2,6 +2,9 @@ import { Navigate, Route, Routes } from 'react-router-dom'
 import { Login } from '@/core/auth/Login'
 import { ProtectedRoute } from '@/core/auth/ProtectedRoute'
 import { useAuth } from '@/core/auth/auth-context'
+import { AppLayout } from '@/core/layout/AppLayout'
+import { Button } from '@/core/ui/Button'
+import { useToast } from '@/core/ui/toast-context'
 
 function Home() {
   const { profile } = useAuth()
@@ -9,12 +12,17 @@ function Home() {
 }
 
 function Placeholder({ title }: { title: string }) {
-  const { profile, signOut } = useAuth()
+  const { profile } = useAuth()
+  const aviso = useToast()
   return (
-    <div className="p-6 space-y-3">
+    <div className="space-y-3">
       <h1 className="text-xl font-semibold">{title}</h1>
       <p>Hola, {profile?.full_name}</p>
-      <button className="border rounded px-4 py-2" onClick={signOut}>Cerrar sesión</button>
+      {/* Botones temporales de prueba: bórralos después */}
+      <div className="flex gap-2">
+        <Button onClick={() => aviso('Funciona')}>Probar aviso</Button>
+        <Button variant="danger" onClick={() => aviso('Algo falló', 'error')}>Probar error</Button>
+      </div>
     </div>
   )
 }
@@ -27,10 +35,14 @@ export default function App() {
         <Route path="/" element={<Home />} />
       </Route>
       <Route element={<ProtectedRoute role="admin" />}>
-        <Route path="/agenda" element={<Placeholder title="Agenda (administradora)" />} />
+        <Route element={<AppLayout />}>
+          <Route path="/agenda" element={<Placeholder title="Agenda (administradora)" />} />
+        </Route>
       </Route>
       <Route element={<ProtectedRoute role="therapist" />}>
-        <Route path="/mi-agenda" element={<Placeholder title="Mi agenda (terapeuta)" />} />
+        <Route element={<AppLayout />}>
+          <Route path="/mi-agenda" element={<Placeholder title="Mi agenda (terapeuta)" />} />
+        </Route>
       </Route>
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
