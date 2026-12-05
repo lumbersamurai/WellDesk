@@ -5,6 +5,7 @@ import { useAuth } from '@/core/auth/auth-context'
 import { AppLayout } from '@/core/layout/AppLayout'
 import { Button } from '@/core/ui/Button'
 import { useToast } from '@/core/ui/toast-context'
+import { LocationsPage } from '@/modules/team/locations/LocationsPage'
 
 function Home() {
   const { profile } = useAuth()
@@ -37,6 +38,7 @@ export default function App() {
       <Route element={<ProtectedRoute role="admin" />}>
         <Route element={<AppLayout />}>
           <Route path="/agenda" element={<Placeholder title="Agenda (administradora)" />} />
+          <Route path="/sedes" element={<LocationsPage />} />
         </Route>
       </Route>
       <Route element={<ProtectedRoute role="therapist" />}>
@@ -46,5 +48,6 @@ export default function App() {
       </Route>
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
+    
   )
 }
