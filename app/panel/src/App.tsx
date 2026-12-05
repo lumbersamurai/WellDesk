@@ -3,9 +3,8 @@ import { Login } from '@/core/auth/Login'
 import { ProtectedRoute } from '@/core/auth/ProtectedRoute'
 import { useAuth } from '@/core/auth/auth-context'
 import { AppLayout } from '@/core/layout/AppLayout'
-import { Button } from '@/core/ui/Button'
-import { useToast } from '@/core/ui/toast-context'
 import { LocationsPage } from '@/modules/team/locations/LocationsPage'
+import { SpacesPage } from '@/modules/team/spaces/SpacesPages'
 
 function Home() {
   const { profile } = useAuth()
@@ -14,16 +13,10 @@ function Home() {
 
 function Placeholder({ title }: { title: string }) {
   const { profile } = useAuth()
-  const aviso = useToast()
   return (
     <div className="space-y-3">
       <h1 className="text-xl font-semibold">{title}</h1>
       <p>Hola, {profile?.full_name}</p>
-      {/* Botones temporales de prueba: bórralos después */}
-      <div className="flex gap-2">
-        <Button onClick={() => aviso('Funciona')}>Probar aviso</Button>
-        <Button variant="danger" onClick={() => aviso('Algo falló', 'error')}>Probar error</Button>
-      </div>
     </div>
   )
 }
@@ -39,6 +32,7 @@ export default function App() {
         <Route element={<AppLayout />}>
           <Route path="/agenda" element={<Placeholder title="Agenda (administradora)" />} />
           <Route path="/sedes" element={<LocationsPage />} />
+          <Route path="/consultorios" element={<SpacesPage />} />
         </Route>
       </Route>
       <Route element={<ProtectedRoute role="therapist" />}>
@@ -48,6 +42,5 @@ export default function App() {
       </Route>
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
-    
   )
 }

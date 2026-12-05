@@ -3,7 +3,7 @@ import { useAuth, type Role } from '@/core/auth/auth-context'
 
 // Para agregar una pantalla al menú, solo agregas una línea aquí
 const menus: Record<Role, { to: string; label: string }[]> = {
-  admin: [{ to: '/agenda', label: 'Agenda' }, { to: '/sedes', label: 'Sedes' }],
+  admin: [{ to: '/agenda', label: 'Agenda' }, { to: '/sedes', label: 'Sedes' },{ to: '/consultorios', label: 'Consultorios' },],
   therapist: [{ to: '/mi-agenda', label: 'Mi agenda' }],
 }
 
