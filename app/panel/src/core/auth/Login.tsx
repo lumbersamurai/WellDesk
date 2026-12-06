@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from 'react'
+import { useState, type SubmitEvent } from 'react'
 import { Navigate } from 'react-router-dom'
 import { supabase } from '@/core/supabase'
 import { useAuth } from './auth-context'
@@ -11,7 +11,7 @@ export function Login() {
     const [busy, setBusy] = useState(false)
 
 
-    async function onSubmit(e: FormEvent) {
+    async function onSubmit(e: SubmitEvent) {
         e.preventDefault()
         setBusy(true)
         setError(null)

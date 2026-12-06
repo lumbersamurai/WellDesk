@@ -1,0 +1,10 @@
+/* El calendario siempre se dibuja sobre fondo blanco: forzamos texto oscuro */
+.fc {
+  color: #111827;
+}
+
+.fc .fc-toolbar-title {
+  color: #111827;
+  font-size: 1.1rem;
+  font-weight: 600;
+}

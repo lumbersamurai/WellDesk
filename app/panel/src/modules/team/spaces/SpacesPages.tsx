@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from 'react'
+import { useState, type SubmitEvent } from 'react'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { Button } from '@/core/ui/Button'
 import { Select } from '@/core/ui/Select'
@@ -26,7 +26,7 @@ export function SpacesPage() {
     onError: (e) => aviso(e.message, 'error'),
   })
 
-  function onSubmit(e: FormEvent) {
+  function onSubmit(e: SubmitEvent) {
     e.preventDefault()
     crear.mutate({ name: name.trim(), location_id: locationId })
   }
@@ -40,9 +40,9 @@ export function SpacesPage() {
       ) : (
         <form onSubmit={onSubmit} className="max-w-sm space-y-3">
           <TextField label="Nombre del consultorio" value={name}
-                     onChange={(e) => setName(e.target.value)} required />
+            onChange={(e) => setName(e.target.value)} required />
           <Select label="Sede" value={locationId}
-                  onChange={(e) => setLocationId(e.target.value)} required>
+            onChange={(e) => setLocationId(e.target.value)} required>
             <option value="">Elige una sede</option>
             {sedes.data?.map((s) => (
               <option key={s.id} value={s.id}>{s.name}</option>
