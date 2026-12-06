@@ -3,16 +3,19 @@ import { useAuth, type Role } from '@/core/auth/auth-context'
 import { Button } from '@/core/ui/Button'
 import { StaggeredMenu } from './StaggeredMenu'
 
-// Para agregar una pantalla al menú, solo agregas una línea aquí
 const menus: Record<Role, { label: string; link: string }[]> = {
   admin: [
     { label: 'Agenda', link: '/agenda' },
+    { label: 'Clientes', link: '/clientes' },
     { label: 'Sedes', link: '/sedes' },
     { label: 'Consultorios', link: '/consultorios' },
     { label: 'Terapias', link: '/terapias' },
     { label: 'Terapeutas', link: '/terapeutas' },
   ],
-  therapist: [{ label: 'Mi agenda', link: '/mi-agenda' }],
+  therapist: [
+    { label: 'Mi agenda', link: '/mi-agenda' },
+    { label: 'Clientes', link: '/clientes' },
+  ],
 }
 
 export function AppLayout() {

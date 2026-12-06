@@ -8,9 +8,10 @@ import { SpacesPage } from '@/modules/team/spaces/SpacesPages'
 import { ServicesPage } from '@/modules/team/services/ServicesPages'
 import { TherapistsPage } from '@/modules/team/therapists/TherapistsPage'
 import { TherapistDetailPage } from '@/modules/team/therapists/TherapistDetailPage'
-//import { AvailabilityPage } from '@/modules/agenda/availability/AvailabilityPages' // opcional: horario semanal
 import { CalendarPage } from '@/modules/agenda/calendar/CalendarPage'
 import { NewAppointmentPage } from '@/modules/agenda/appointments/NewAppointmentPage'
+import { ClientsPage } from '@/modules/patients/clients/ClientsPage'
+import { ClientDetailPage } from '@/modules/patients/clients/ClientDetailPage'
 
 function Home() {
   const { profile } = useAuth()
@@ -27,6 +28,8 @@ export default function App() {
         <Route path="/" element={<Home />} />
         <Route element={<AppLayout />}>
           <Route path="/citas/nueva" element={<NewAppointmentPage />} />
+          <Route path="/clientes" element={<ClientsPage />} />
+          <Route path="/clientes/:id" element={<ClientDetailPage />} />
         </Route>
       </Route>
 
@@ -39,7 +42,6 @@ export default function App() {
           <Route path="/terapias" element={<ServicesPage />} />
           <Route path="/terapeutas" element={<TherapistsPage />} />
           <Route path="/terapeutas/:id" element={<TherapistDetailPage />} />
-          {/* <Route path="/terapeutas/:id/horario" element={<AvailabilityPage />} /> */} {/* opcional */}
         </Route>
       </Route>
 
