@@ -10,6 +10,7 @@ import { TherapistsPage } from '@/modules/team/therapists/TherapistsPage'
 import { TherapistDetailPage } from '@/modules/team/therapists/TherapistDetailPage'
 import { CalendarPage } from '@/modules/agenda/calendar/CalendarPage'
 import { NewAppointmentPage } from '@/modules/agenda/appointments/NewAppointmentPage'
+import { ResetPasswordPage } from '@/core/auth/ResetPasswordPage'
 import { ClientsPage } from '@/modules/patients/clients/ClientsPage'
 import { ClientDetailPage } from '@/modules/patients/clients/ClientDetailPage'
 
@@ -23,15 +24,16 @@ export default function App() {
     <Routes>
       <Route path="/login" element={<Login />} />
 
-      {/* Cualquier usuario con sesión */}
-      <Route element={<ProtectedRoute />}>
-        <Route path="/" element={<Home />} />
-        <Route element={<AppLayout />}>
-          <Route path="/citas/nueva" element={<NewAppointmentPage />} />
-          <Route path="/clientes" element={<ClientsPage />} />
-          <Route path="/clientes/:id" element={<ClientDetailPage />} />
-        </Route>
-      </Route>
+{/* Cualquier usuario con sesión */}
+<Route element={<ProtectedRoute />}>
+  <Route path="/" element={<Home />} />
+  <Route path="/restablecer" element={<ResetPasswordPage />} />
+  <Route element={<AppLayout />}>
+    <Route path="/citas/nueva" element={<NewAppointmentPage />} />
+    <Route path="/clientes" element={<ClientsPage />} />
+    <Route path="/clientes/:id" element={<ClientDetailPage />} />
+  </Route>
+</Route>
 
       {/* Solo administradora */}
       <Route element={<ProtectedRoute role="admin" />}>

@@ -11,10 +11,12 @@ const menus: Record<Role, { label: string; link: string }[]> = {
     { label: 'Consultorios', link: '/consultorios' },
     { label: 'Terapias', link: '/terapias' },
     { label: 'Terapeutas', link: '/terapeutas' },
+    { label: 'Contraseña', link: '/restablecer' },
   ],
   therapist: [
     { label: 'Mi agenda', link: '/mi-agenda' },
     { label: 'Clientes', link: '/clientes' },
+    { label: 'Contraseña', link: '/restablecer' },
   ],
 }
 
