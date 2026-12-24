@@ -162,9 +162,16 @@ export function NewAppointmentPage() {
                                     <option key={c.id} value={c.id}>{c.full_name}</option>
                                 ))}
                             </Select>
-                            <Button type="button" variant="secondary" onClick={() => setNuevoCliente(true)}>
-                                Cliente nuevo
-                            </Button>
+                            {esAdmin && (
+                                <Button type="button" variant="secondary" onClick={() => setNuevoCliente(true)}>
+                                    Cliente nuevo
+                                </Button>
+                            )}
+                            {!esAdmin && clientes.data?.length === 0 && (
+                                <p className="text-sm opacity-70">
+                                    Todavía no tienes clientes. La administración agenda la primera cita de cada cliente nuevo.
+                                </p>
+                            )}
                         </>
                     ) : (
                         <>
